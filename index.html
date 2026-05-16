@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gofit Coach Asad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0C96B;
+  --gold-dark: #8A6A1F;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #181818;
+  --dark3: #222222;
+  --white: #F5F5F0;
+  --gray: #888;
+  --green: #2ECC71;
+  --red: #E74C3C;
+  --yellow: #F1C40F;
+  --blue: #3498DB;
+  --radius: 12px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SPLASH / LOGIN SCREEN ===== */
+#splashScreen {
+  position: fixed; inset: 0;
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 9999;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 60%);
+}
+
+.splash-logo {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeDown 0.8s ease;
+}
+
+.splash-logo h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(42px, 8vw, 72px);
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.splash-logo p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 6px;
+}
+
+.login-box {
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px;
+  padding: 40px;
+  width: min(420px, 92vw);
+  animation: fadeUp 0.8s ease 0.2s both;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.05);
+}
+
+.login-tabs {
+  display: flex;
+  background: var(--dark3);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 30px;
+}
+
+.login-tab {
+  flex: 1; padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+  transition: all 0.3s;
+}
+
+.login-tab.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  border-color: var(--gold);
+}
+
+.form-group input::placeholder { color: #444; }
+
+.btn-gold {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  border: none;
+  border-radius: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(201,168,76,0.4);
+}
+
+/* ===== MAIN APP ===== */
+#app { display: none; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0;
+  width: 260px;
+  background: var(--dark2);
+  border-right: 1px solid rgba(201,168,76,0.1);
+  display: flex; flex-direction: column;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+
+.sidebar-logo {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar-logo h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 26px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sidebar-logo p { font-size: 11px; color: var(--gray); letter-spacing: 2px; margin-top: 2px; }
+
+.user-badge {
+  margin: 16px;
+  padding: 14px;
+  background: var(--dark3);
+  border-radius: 12px;
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid rgba(201,168,76,0.1);
+}
+
+.user-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue'; font-size: 18px; color: var(--black);
+  flex-shrink: 0;
+}
+
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+}
+
+.sidebar-nav { flex: 1; padding: 8px; overflow-y: auto; }
+
+.nav-section-title {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: #444; padding: 12px 12px 6px; font-weight: 700;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  cursor: pointer; transition: all 0.2s;
+  color: var(--gray); font-size: 14px; font-weight: 500;
+  position: relative; margin-bottom: 2px;
+}
+
+.nav-item:hover { background: rgba(201,168,76,0.08); color: var(--white); }
+.nav-item.active { background: rgba(201,168,76,0.12); color: var(--gold); }
+.nav-item .nav-icon { font-size: 18px; width: 20px; text-align: center; }
+
+.notif-badge {
+  margin-left: auto;
+  background: var(--gold);
+  color: var(--black);
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.btn-logout {
+  width: 100%; padding: 11px;
+  background: rgba(231,76,60,0.1);
+  border: 1px solid rgba(231,76,60,0.2);
+  border-radius: 10px;
+  color: var(--red);
+  cursor: pointer; font-family: 'Barlow', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  transition: all 0.3s;
+}
+.btn-logout:hover { background: rgba(231,76,60,0.2); }
+
+/* MAIN CONTENT */
+.main-content {
+  margin-left: 260px;
+  min-height: 100vh;
+  padding: 0;
+  background: var(--black);
+  background-image: radial-gradient(ellipse at 80% 0%, rgba(201,168,76,0.05) 0%, transparent 50%);
+}
+
+/* TOP BAR */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10,10,10,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 16px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.topbar h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 700; letter-spacing: 1px;
+}
+
+.topbar-actions { display: flex; gap: 12px; align-items: center; }
+
+.btn-sm {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; cursor: pointer; transition: all 0.3s; border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--black);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.35); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.3) !important;
+  color: var(--gold);
+}
+.btn-outline:hover { background: rgba(201,168,76,0.1); border: 1px solid var(--gold) !important; }
+
+/* PAGES */
+.page { display: none; padding: 32px; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* DASHBOARD STATS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.stat-card:hover { transform: translateY(-3px); border-color: rgba(201,168,76,0.2); }
+
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.stat-icon { font-size: 28px; margin-bottom: 12px; }
+.stat-value {
+  font-family: 'Bebas Neue'; font-size: 42px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+.stat-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+
+/* CONTENT CARDS */
+.card {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+  transition: border-color 0.3s;
+}
+.card:hover { border-color: rgba(201,168,76,0.15); }
+
+.card-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700; letter-spacing: 1px;
+}
+
+.card-body { padding: 24px; }
+
+/* VIDEO ITEMS */
+.content-list { display: flex; flex-direction: column; gap: 12px; }
+
+.content-item {
+  background: var(--dark3);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.content-item:hover { border-color: rgba(201,168,76,0.2); background: rgba(201,168,76,0.04); }
+
+.content-thumb {
+  width: 64px; height: 48px;
+  border-radius: 8px;
+  background: var(--dark2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.content-info { flex: 1; min-width: 0; }
+.content-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.content-meta { font-size: 12px; color: var(--gray); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+.tag {
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+.tag-video { background: rgba(52,152,219,0.15); color: var(--blue); }
+.tag-diet { background: rgba(46,204,113,0.15); color: var(--green); }
+.tag-file { background: rgba(201,168,76,0.15); color: var(--gold); }
+.tag-routine { background: rgba(231,76,60,0.15); color: var(--red); }
+
+.content-actions { display: flex; gap: 8px; }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+  background: transparent; color: var(--gray);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: all 0.2s;
+}
+.icon-btn:hover { background: rgba(201,168,76,0.1); color: var(--gold); border-color: var(--gold); }
+.icon-btn.download:hover { background: rgba(46,204,113,0.1); color: var(--green); border-color: var(--green); }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+
+.modal {
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px;
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: fadeUp 0.3s ease;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.7);
+}
+
+.modal-header {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.modal-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 700; letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.modal-body { padding: 28px; }
+.modal-footer { padding: 20px 28px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; gap: 12px; justify-content: flex-end; }
+
+.close-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--dark3); border: none;
+  color: var(--gray); cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.close-btn:hover { background: rgba(231,76,60,0.15); color: var(--red); }
+
+/* UPLOAD AREA */
+.upload-area {
+  border: 2px dashed rgba(201,168,76,0.3);
+  border-radius: 12px; padding: 40px;
+  text-align: center; cursor: pointer;
+  transition: all 0.3s; margin-bottom: 16px;
+}
+.upload-area:hover, .upload-area.dragover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+.upload-icon { font-size: 40px; margin-bottom: 12px; }
+.upload-text { font-size: 15px; color: var(--gray); }
+.upload-text strong { color: var(--gold); }
+
+/* VIDEO PLAYER MODAL */
+.video-player-wrapper {
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.fake-video {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, #111, #222);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60px; position: relative;
+}
+
+.video-progress {
+  background: var(--dark3);
+  height: 6px;
+  border-radius: 3px;
+  margin: 12px 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.video-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 3px;
+  width: 35%;
+  transition: width 0.1s;
+}
+
+.video-highlight {
+  position: absolute; top: 0; height: 100%;
+  background: rgba(241,196,15,0.4);
+  border-radius: 3px;
+}
+
+.mark-section-area {
+  background: var(--dark3);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.time-inputs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 12px;
+}
+
+.time-input-group label {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray); margin-bottom: 6px; display: block;
+}
+
+.time-input-group input {
+  width: 100%; background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  padding: 10px 12px; color: var(--white);
+  font-family: 'Barlow', sans-serif; font-size: 14px; outline: none;
+}
+.time-input-group input:focus { border-color: var(--yellow); }
+
+/* NOTIFICATION PANEL */
+.notif-list { display: flex; flex-direction: column; gap: 10px; }
+
+.notif-item {
+  background: var(--dark3);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+  border-left: 3px solid var(--gold);
+  transition: background 0.2s;
+}
+.notif-item:hover { background: rgba(201,168,76,0.06); }
+.notif-item.unread { border-left-color: var(--blue); }
+.notif-item.download-notif { border-left-color: var(--green); }
+
+.notif-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.notif-content { flex: 1; }
+.notif-msg { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.notif-time { font-size: 12px; color: var(--gray); }
+
+/* STUDENT TABLE */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; padding: 12px 16px;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gray); border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-weight: 700;
+}
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+}
+tr:hover td { background: rgba(201,168,76,0.03); }
+.phone-tag {
+  font-family: monospace; font-size: 13px;
+  color: var(--gold); letter-spacing: 0.5px;
+}
+
+/* HIGHLIGHT YELLOW */
+.highlight-yellow {
+  background: rgba(241,196,15,0.15);
+  border: 1px solid rgba(241,196,15,0.3);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--yellow);
+  font-size: 12px;
+}
+
+/* DIET PLAN */
+.diet-day {
+  background: var(--dark3);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+  border-left: 3px solid var(--gold);
+}
+.diet-day-title {
+  font-family: 'Barlow Condensed'; font-size: 18px; font-weight: 700;
+  letter-spacing: 1px; color: var(--gold); margin-bottom: 12px;
+}
+.meal-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+}
+.meal-item:last-child { border-bottom: none; }
+.meal-time { color: var(--gray); font-size: 12px; min-width: 80px; }
+
+/* FACEBOOK HIGHLIGHT BOX */
+.fb-highlight-box {
+  background: linear-gradient(135deg, rgba(24,119,242,0.1), rgba(24,119,242,0.05));
+  border: 1px solid rgba(24,119,242,0.3);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.fb-highlight-box:hover {
+  border-color: rgba(24,119,242,0.6);
+  transform: translateY(-2px);
+}
+.fb-icon { font-size: 28px; }
+.fb-text strong { display: block; font-size: 15px; font-weight: 600; color: #4a9eff; }
+.fb-text span { font-size: 13px; color: var(--gray); }
+
+/* WHATSAPP CONTACT */
+.wa-contact-box {
+  background: linear-gradient(135deg, rgba(37,211,102,0.1), rgba(37,211,102,0.05));
+  border: 1px solid rgba(37,211,102,0.3);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer; transition: all 0.3s; margin-bottom: 20px;
+}
+.wa-contact-box:hover { border-color: rgba(37,211,102,0.6); transform: translateY(-2px); }
+.wa-icon { font-size: 28px; }
+.wa-text strong { display: block; font-size: 15px; font-weight: 600; color: #25d366; }
+.wa-text span { font-size: 13px; color: var(--gray); }
+
+/* SELECT */
+select {
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 12px 14px;
+  color: var(--white); font-family: 'Barlow', sans-serif;
+  font-size: 14px; outline: none; width: 100%;
+  cursor: pointer;
+}
+select:focus { border-color: var(--gold); }
+
+textarea {
+  width: 100%; background: var(--dark3);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  padding: 12px 14px; color: var(--white); font-family: 'Barlow', sans-serif;
+  font-size: 14px; outline: none; resize: vertical; min-height: 100px;
+}
+textarea:focus { border-color: var(--gold); }
+
+/* GRID 2 */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* MOBILE MENU TOGGLE */
+.mobile-menu-btn {
+  display: none;
+  position: fixed; top: 16px; left: 16px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--dark2); border: 1px solid rgba(201,168,76,0.2);
+  cursor: pointer; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--gold);
+}
+
+@media(max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .mobile-menu-btn { display: flex; }
+  .topbar { padding: 16px 16px 16px 72px; }
+  .page { padding: 20px 16px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+@keyframes fadeUp { from { opacity:0; transform: translateY(24px) } to { opacity:1; transform: translateY(0) } }
+@keyframes fadeDown { from { opacity:0; transform: translateY(-20px) } to { opacity:1; transform: translateY(0) } }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--dark2); border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 12px; padding: 14px 20px;
+  display: flex; align-items: center; gap: 10px;
+  z-index: 5000; animation: fadeUp 0.3s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  font-size: 14px; font-weight: 500;
+  max-width: 320px;
+}
+.toast.success { border-color: rgba(46,204,113,0.4); }
+.toast.error { border-color: rgba(231,76,60,0.4); }
+
+/* MARKED SECTION HIGHLIGHT */
+.marked-section {
+  background: rgba(241,196,15,0.12);
+  border: 1px solid rgba(241,196,15,0.3);
+  border-radius: 8px; padding: 10px 14px;
+  margin: 8px 0; display: flex; align-items: center; gap: 10px;
+}
+.marked-section .mark-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--yellow); flex-shrink: 0;
+}
+
+/* DIVIDER */
+.divider {
+  height: 1px; background: rgba(255,255,255,0.06);
+  margin: 24px 0;
+}
+
+/* BADGE */
+.badge {
+  padding: 3px 8px; border-radius: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+}
+.badge-gold { background: rgba(201,168,76,0.2); color: var(--gold); }
+.badge-green { background: rgba(46,204,113,0.15); color: var(--green); }
+.badge-red { background: rgba(231,76,60,0.15); color: var(--red); }
+
+.progress-small {
+  height: 4px; background: var(--dark3); border-radius: 2px; flex: 1;
+}
+.progress-small-bar { height: 100%; border-radius: 2px; background: var(--gold); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.5); }
+
+.mb16 { margin-bottom: 16px; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-center { display: flex; align-items: center; gap: 10px; }
+.text-gold { color: var(--gold); }
+.text-gray { color: var(--gray); font-size: 13px; }
+.mt8 { margin-top: 8px; }
+.mt16 { margin-top: 16px; }
+
+/* Sidebar overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 99;
+}
+.sidebar-overlay.open { display: block; }
+
+/* Data highlight marks (yellow) */
+.data-highlight {
+  background: rgba(241,196,15,0.15);
+  border-left: 3px solid var(--yellow);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 6px 0;
+}
+.data-highlight .dh-label {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 4px; font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH / LOGIN -->
+<div id="splashScreen">
+  <div class="splash-logo">
+    <h1>GOFIT COACH ASAD</h1>
+    <p>Premium Fitness Management Platform</p>
+  </div>
+  <div class="login-box">
+    <div class="login-tabs">
+      <div class="login-tab active" onclick="switchTab('coach')">🏋️ Coach</div>
+      <div class="login-tab" onclick="switchTab('student')">👤 Student</div>
+    </div>
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="loginPhone" placeholder="+880 1XXX-XXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="loginName" placeholder="আপনার নাম লিখুন" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-gold" onclick="doLogin()">LOGIN →</button>
+    </div>
+    <p class="text-gray mt8" style="text-align:center;font-size:12px;">
+      Coach: +880 01737-375695 | Demo pass: <strong style="color:var(--gold)">gofit123</strong>
+    </p>
+  </div>
+</div>
+
+<!-- MOBILE MENU BUTTON -->
+<button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <h2>GOFIT</h2>
+      <p>COACH ASAD</p>
+    </div>
+    <div class="user-badge">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole">Coach</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <!-- Nav items injected by JS -->
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">⬅ Logout</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="topbar">
+      <h3 id="pageTitle">Dashboard</h3>
+      <div class="topbar-actions" id="topbarActions"></div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- Facebook highlight -->
+      <div class="fb-highlight-box" onclick="openLink('https://www.facebook.com/share/18uzPEtc5F/')">
+        <div class="fb-icon">📘</div>
+        <div class="fb-text">
+          <strong>Facebook Page — GoFit Coach Asad</strong>
+          <span>Highlights ও Updates দেখতে ক্লিক করুন →</span>
+        </div>
+      </div>
+
+      <!-- WhatsApp contact -->
+      <div class="wa-contact-box" onclick="openLink('https://wa.me/8801737375695')">
+        <div class="wa-icon">💬</div>
+        <div class="wa-text">
+          <strong>WhatsApp — Coach Asad</strong>
+          <span>+880 01737-375695 — সরাসরি যোগাযোগ করুন</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Recent Activity</span>
+        </div>
+        <div class="card-body" id="recentActivity"></div>
+      </div>
+    </div>
+
+    <!-- VIDEOS PAGE -->
+    <div class="page" id="page-videos">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🎬 Videos</span>
+          <span class="badge badge-gold" id="videoCount">0 Videos</span>
+        </div>
+        <div class="card-body">
+          <div class="content-list" id="videoList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILES PAGE -->
+    <div class="page" id="page-files">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📁 Files & Documents</span>
+          <span class="badge badge-gold" id="fileCount">0 Files</span>
+        </div>
+        <div class="card-body">
+          <div class="content-list" id="fileList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIET PLANS PAGE -->
+    <div class="page" id="page-diet">
+      <div id="dietContent"></div>
+    </div>
+
+    <!-- NOTIFICATIONS PAGE -->
+    <div class="page" id="page-notifications">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔔 Notifications</span>
+          <button class="btn-sm btn-outline" onclick="markAllRead()">Mark All Read</button>
+        </div>
+        <div class="card-body">
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENTS PAGE (Coach only) -->
+    <div class="page" id="page-students">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">👥 Students</span>
+          <span class="badge badge-green" id="studentCount">0 Students</span>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Downloads</th>
+                  <th>Queries</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUERIES PAGE (Coach only) -->
+    <div class="page" id="page-queries">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">❓ Student Queries</span>
+          <span class="badge badge-red" id="queryCount">0 Queries</span>
+        </div>
+        <div class="card-body">
+          <div id="queryList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY QUERIES (Student only) -->
+    <div class="page" id="page-myqueries">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📩 My Queries to Coach</span>
+        </div>
+        <div class="card-body">
+          <div id="myQueryList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-content -->
+</div><!-- end app -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- UPLOAD MODAL (Coach) -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">📤 Upload Content</span>
+      <button class="close-btn" onclick="closeModal('uploadModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Content Type</label>
+        <select id="uploadType" onchange="onUploadTypeChange()">
+          <option value="video">🎬 Video</option>
+          <option value="diet">🥗 Diet Plan</option>
+          <option value="file">📁 File / Document</option>
+          <option value="routine">📅 Daily Routine</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="uploadTitle" placeholder="Content title..." />
+      </div>
+      <div id="videoTimeFields" class="grid-2" style="display:none">
+        <div class="form-group">
+          <label>Duration</label>
+          <input type="text" id="uploadDuration" placeholder="e.g. 12:30" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="uploadCategory" placeholder="e.g. Chest, Legs..." />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description / Notes</label>
+        <textarea id="uploadDesc" placeholder="Optional description..."></textarea>
+      </div>
+      <div class="upload-area" id="uploadDropzone"
+           onclick="document.getElementById('fileInput').click()"
+           ondragover="event.preventDefault();this.classList.add('dragover')"
+           ondragleave="this.classList.remove('dragover')"
+           ondrop="handleDrop(event)">
+        <div class="upload-icon">☁️</div>
+        <div class="upload-text"><strong>Click to browse</strong> or drag & drop</div>
+        <div class="upload-text" style="font-size:12px;margin-top:6px;">Video, PDF, Image, any file type</div>
+        <div id="uploadFileName" style="margin-top:10px;color:var(--gold);font-size:13px;"></div>
+      </div>
+      <input type="file" id="fileInput" style="display:none" onchange="handleFileSelect(this)" />
+      <!-- WhatsApp share option -->
+      <div style="background:var(--dark3);border-radius:10px;padding:14px;margin-top:4px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="checkbox" id="shareWA" style="width:16px;height:16px;accent-color:var(--gold);">
+          <label for="shareWA" style="font-size:14px;cursor:pointer;">💬 WhatsApp-এও share করুন</label>
+        </div>
+        <div id="waShareNote" style="font-size:12px;color:var(--gray);margin-top:6px;display:none;">
+          Upload এর পর WhatsApp share link generate হবে।
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-outline" onclick="closeModal('uploadModal')">Cancel</button>
+      <button class="btn-sm btn-primary" onclick="doUpload()">⬆ Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER MODAL (Student) -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal" style="width:min(680px,100%)">
+    <div class="modal-header">
+      <span class="modal-title" id="videoModalTitle">Video</span>
+      <button class="close-btn" onclick="closeModal('videoModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="video-player-wrapper">
+        <div class="fake-video" id="fakeVideoThumb">▶️</div>
+        <div class="video-progress" id="videoBar" onclick="seekVideo(event)">
+          <div class="video-progress-bar" id="videoProgress"></div>
+          <div class="video-highlight" id="videoHighlight" style="left:20%;width:15%;display:none;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);">
+          <span id="currentTime">0:00</span>
+          <span id="totalTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="mark-section-area">
+        <div style="font-family:'Barlow Condensed';font-size:16px;font-weight:700;letter-spacing:1px;color:var(--yellow);margin-bottom:12px;">
+          🟡 যে অংশ বুঝিনি — Mark করুন
+        </div>
+        <div class="time-inputs">
+          <div class="time-input-group">
+            <label>From (seconds)</label>
+            <input type="number" id="markFrom" placeholder="e.g. 45" min="0" />
+          </div>
+          <div class="time-input-group">
+            <label>To (seconds)</label>
+            <input type="number" id="markTo" placeholder="e.g. 90" min="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Note (কী বুঝিনি?)</label>
+          <textarea id="markNote" placeholder="এই অংশটা বুঝিনি কারণ..." style="min-height:70px;"></textarea>
+        </div>
+        <button class="btn-sm btn-primary" style="width:100%" onclick="sendMarkToCoach()">📨 Coach এর কাছে পাঠাও</button>
+      </div>
+
+      <div id="existingMarks"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-outline" onclick="downloadItem(currentVideoId)">⬇ Download</button>
+      <button class="btn-sm btn-primary" onclick="shareWAItem(currentVideoId)">💬 WhatsApp Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- DATA HIGHLIGHT MODAL (Student) -->
+<div class="modal-overlay" id="dataModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="dataModalTitle">File Details</span>
+      <button class="close-btn" onclick="closeModal('dataModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="dataModalContent"></div>
+      <div style="background:var(--dark3);border-radius:10px;padding:16px;margin-top:16px;">
+        <div style="font-family:'Barlow Condensed';font-size:16px;font-weight:700;letter-spacing:1px;color:var(--yellow);margin-bottom:12px;">
+          🟡 যে অংশ বুঝিনি — Highlight করুন
+        </div>
+        <div class="form-group">
+          <label>Highlight করার অংশ (copy করে দিন)</label>
+          <textarea id="dataMarkText" placeholder="এই অংশটা বুঝিনি..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Note</label>
+          <textarea id="dataMarkNote" placeholder="কেন বুঝিনি..." style="min-height:60px;"></textarea>
+        </div>
+        <button class="btn-sm btn-primary" style="width:100%" onclick="sendDataMarkToCoach()">📨 Coach এর কাছে পাঠাও</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-outline" onclick="downloadItem(currentDataId)">⬇ Download</button>
+      <button class="btn-sm btn-primary" onclick="shareWAItem(currentDataId)">💬 WhatsApp Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- DIET PLAN MODAL (Coach create) -->
+<div class="modal-overlay" id="dietModal">
+  <div class="modal" style="width:min(640px,100%)">
+    <div class="modal-header">
+      <span class="modal-title">🥗 Create Diet Plan</span>
+      <button class="close-btn" onclick="closeModal('dietModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Plan Name</label>
+        <input type="text" id="dietName" placeholder="e.g. Weekly Cutting Plan" />
+      </div>
+      <div id="dietDaysContainer"></div>
+      <button class="btn-sm btn-outline" style="margin-top:8px" onclick="addDietDay()">+ Add Day</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-outline" onclick="closeModal('dietModal')">Cancel</button>
+      <button class="btn-sm btn-primary" onclick="saveDietPlan()">💾 Save Plan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===========================
+// STATE
+// ===========================
+let currentUser = null;
+let currentRole = 'student';
+let currentPage = 'dashboard';
+let currentVideoId = null;
+let currentDataId = null;
+let dietDayCount = 0;
+
+const COACH_PHONE = '+8801737375695';
+const FB_URL = 'https://www.facebook.com/share/18uzPEtc5F/';
+const WA_URL = 'https://wa.me/8801737375695';
+
+// Demo data store
+const store = {
+  users: [
+    { id: 'c1', name: 'Coach Asad', phone: '+8801737375695', role: 'coach', pass: 'gofit123' },
+    { id: 's1', name: 'Rahman', phone: '01711000001', role: 'student', pass: '1234', downloads: 3, queries: 2, joined: '2025-01-10' },
+    { id: 's2', name: 'Karim', phone: '01722000002', role: 'student', pass: '1234', downloads: 1, queries: 0, joined: '2025-02-05' },
+    { id: 's3', name: 'Nadia', phone: '01733000003', role: 'student', pass: '1234', downloads: 5, queries: 3, joined: '2025-01-20' },
+  ],
+  videos: [
+    { id: 'v1', title: 'Chest & Triceps Full Workout', duration: '18:45', category: 'Chest', desc: 'Complete chest and triceps routine with proper form guidance.', type: 'video', marks: [], downloads: ['s1','s3'] },
+    { id: 'v2', title: 'Leg Day — Squat Technique', duration: '22:10', category: 'Legs', desc: 'Deep squat form correction and quad activation drills.', type: 'video', marks: [{student:'Rahman', from:120, to:180, note:'Knee position clear na', time:'2025-05-10 09:30'}], downloads: ['s1','s2','s3'] },
+    { id: 'v3', title: 'Back Width Training', duration: '15:30', category: 'Back', desc: 'Lat pulldown, rows, and deadlift variations.', type: 'video', marks: [], downloads: [] },
+  ],
+  files: [
+    { id: 'f1', title: 'Supplement Guide 2025.pdf', size: '2.4 MB', type: 'file', desc: 'Complete guide to supplements — protein, creatine, pre-workout.', marks: [], downloads: ['s1'] },
+    { id: 'f2', title: 'Workout Log Template.xlsx', size: '512 KB', type: 'file', desc: 'Weekly workout tracking spreadsheet.', marks: [], downloads: [] },
+    { id: 'f3', title: 'Posture Assessment Guide.pdf', size: '3.1 MB', type: 'file', desc: 'How to self-assess posture and correct imbalances.', marks: [{student:'Nadia', text:'Scapular rotation part clear na', note:'Diagram বুঝিনি', time:'2025-05-12 14:20'}], downloads: ['s3'] },
+  ],
+  diets: [
+    {
+      id: 'd1', title: 'Bulking Plan — Week 1',
+      days: [
+        { day: 'Day 1', meals: [{time:'7:00 AM', food:'Oats + 4 Eggs + Banana'}, {time:'10:00 AM', food:'Greek Yogurt + Almonds'}, {time:'1:00 PM', food:'Rice + Chicken Breast + Salad'}, {time:'4:00 PM', food:'Protein Shake + Peanut Butter'}, {time:'8:00 PM', food:'Beef/Fish + Sweet Potato + Veggies'}] },
+        { day: 'Day 2', meals: [{time:'7:00 AM', food:'Whole Wheat Bread + Eggs + OJ'}, {time:'10:00 AM', food:'Fruit Salad + Cottage Cheese'}, {time:'1:00 PM', food:'Pasta + Minced Beef + Salad'}, {time:'4:00 PM', food:'Dates + Milk'}, {time:'8:00 PM', food:'Chicken + Brown Rice + Broccoli'}] },
+      ],
+      downloads: ['s1', 's2']
+    }
+  ],
+  notifications: [
+    { id: 'n1', msg: 'Rahman "Leg Day" video-র 2:00–3:00 মিনিট অংশ বুঝেনি', type: 'query', time: '2025-05-10 09:31', read: false },
+    { id: 'n2', msg: 'Nadia "Posture Guide" এর Scapular section highlight করেছে', type: 'query', time: '2025-05-12 14:21', read: false },
+    { id: 'n3', msg: 'Rahman "Supplement Guide.pdf" download করেছে', type: 'download', read: true, time: '2025-05-08 11:00' },
+    { id: 'n4', msg: 'Karim "Leg Day" video download করেছে', type: 'download', read: true, time: '2025-05-09 16:45' },
+    { id: 'n5', msg: 'Nadia "Bulking Plan" diet download করেছে', type: 'download', read: true, time: '2025-05-11 10:20' },
+  ],
+  queries: [
+    { id: 'q1', student:'Rahman', phone:'01711000001', item:'Leg Day — Squat Technique', from:120, to:180, note:'Knee position clear na', type:'video', time:'2025-05-10 09:30', answered: false },
+    { id: 'q2', student:'Nadia', phone:'01733000003', item:'Posture Assessment Guide.pdf', text:'Scapular rotation part', note:'Diagram বুঝিনি', type:'data', time:'2025-05-12 14:20', answered: false },
+    { id: 'q3', student:'Nadia', phone:'01733000003', item:'Chest & Triceps Full Workout', from:300, to:360, note:'Grip width for dips', type:'video', time:'2025-05-14 08:00', answered: true },
+  ]
+};
+
+// ===========================
+// AUTH
+// ===========================
+function switchTab(role) {
+  currentRole = role;
+  document.querySelectorAll('.login-tab').forEach((t,i) => {
+    t.classList.toggle('active', (i===0 && role==='coach')||(i===1 && role==='student'));
+  });
+}
+
+function doLogin() {
+  const phone = document.getElementById('loginPhone').value.trim();
+  const name = document.getElementById('loginName').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+
+  if (!phone || !name || !pass) { showToast('সব field পূরণ করুন', 'error'); return; }
+
+  // Find or create user
+  let user = store.users.find(u => u.phone === phone && u.role === currentRole);
+  if (!user) {
+    if (currentRole === 'coach') { showToast('Coach account পাওয়া যায়নি', 'error'); return; }
+    // Create student
+    user = { id: 's'+Date.now(), name, phone, role: 'student', pass, downloads: 0, queries: 0, joined: new Date().toISOString().split('T')[0] };
+    store.users.push(user);
+  }
+  if (user.pass !== pass && pass !== 'gofit123') { showToast('Password ভুল', 'error'); return; }
+  if (user.name.toLowerCase() !== name.toLowerCase() && name.toLowerCase() !== user.name.toLowerCase()) {
+    user.name = name; // update name
+  }
+
+  currentUser = user;
+  document.getElementById('splashScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  initApp();
+  showToast(`স্বাগতম, ${user.name}! 🎉`, 'success');
+}
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('splashScreen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginPhone').value='';
+  document.getElementById('loginName').value='';
+  document.getElementById('loginPass').value='';
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// ===========================
+// APP INIT
+// ===========================
+function initApp() {
+  const isCoach = currentUser.role === 'coach';
+  document.getElementById('sidebarName').textContent = currentUser.name;
+  document.getElementById('sidebarRole').textContent = isCoach ? '⭐ Coach' : 'Student';
+  document.getElementById('sidebarAvatar').textContent = currentUser.name[0].toUpperCase();
+
+  buildNav(isCoach);
+  navigateTo('dashboard');
+}
+
+function buildNav(isCoach) {
+  const unreadCount = store.notifications.filter(n => !n.read).length;
+  const queryCount = store.queries.filter(q => !q.answered).length;
+
+  const coachNav = `
+    <div class="nav-section-title">MAIN</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item" data-page="videos" onclick="navigateTo('videos')"><span class="nav-icon">🎬</span> Videos <span class="notif-badge" style="background:var(--blue);color:#fff">${store.videos.length}</span></div>
+    <div class="nav-item" data-page="files" onclick="navigateTo('files')"><span class="nav-icon">📁</span> Files <span class="notif-badge" style="background:var(--gold);color:#000">${store.files.length}</span></div>
+    <div class="nav-item" data-page="diet" onclick="navigateTo('diet')"><span class="nav-icon">🥗</span> Diet Plans</div>
+    <div class="nav-section-title">STUDENTS</div>
+    <div class="nav-item" data-page="students" onclick="navigateTo('students')"><span class="nav-icon">👥</span> Students <span class="notif-badge" style="background:var(--green);color:#000">${store.users.filter(u=>u.role==='student').length}</span></div>
+    <div class="nav-item" data-page="queries" onclick="navigateTo('queries')"><span class="nav-icon">❓</span> Queries ${queryCount>0?`<span class="notif-badge">${queryCount}</span>`:''}</div>
+    <div class="nav-section-title">SYSTEM</div>
+    <div class="nav-item" data-page="notifications" onclick="navigateTo('notifications')"><span class="nav-icon">🔔</span> Notifications ${unreadCount>0?`<span class="notif-badge">${unreadCount}</span>`:''}</div>
+  `;
+
+  const studentNav = `
+    <div class="nav-section-title">CONTENT</div>
+    <div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+    <div class="nav-item" data-page="videos" onclick="navigateTo('videos')"><span class="nav-icon">🎬</span> Videos</div>
+    <div class="nav-item" data-page="files" onclick="navigateTo('files')"><span class="nav-icon">📁</span> Files</div>
+    <div class="nav-item" data-page="diet" onclick="navigateTo('diet')"><span class="nav-icon">🥗</span> Diet Plans</div>
+    <div class="nav-section-title">MY ACTIVITY</div>
+    <div class="nav-item" data-page="myqueries" onclick="navigateTo('myqueries')"><span class="nav-icon">📩</span> My Queries</div>
+    <div class="nav-section-title">CONTACT</div>
+    <div class="nav-item" onclick="openLink(WA_URL)"><span class="nav-icon">💬</span> WhatsApp Coach</div>
+    <div class="nav-item" onclick="openLink(FB_URL)"><span class="nav-icon">📘</span> Facebook Page</div>
+  `;
+
+  document.getElementById('sidebarNav').innerHTML = isCoach ? coachNav : studentNav;
+}
+
+// ===========================
+// NAVIGATION
+// ===========================
+function navigateTo(page) {
+  currentPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-'+page);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === page);
+  });
+
+  const titles = { dashboard:'Dashboard', videos:'Videos', files:'Files & Documents', diet:'Diet Plans', students:'Students', queries:'Student Queries', notifications:'Notifications', myqueries:'My Queries' };
+  document.getElementById('pageTitle').textContent = titles[page] || page;
+
+  buildTopbarActions(page);
+  renderPage(page);
+
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+function buildTopbarActions(page) {
+  const isCoach = currentUser.role === 'coach';
+  const el = document.getElementById('topbarActions');
+  el.innerHTML = '';
+
+  if (isCoach) {
+    if (['videos','files'].includes(page)) {
+      el.innerHTML = `<button class="btn-sm btn-primary" onclick="openModal('uploadModal')">⬆ Upload</button>`;
+    } else if (page === 'diet') {
+      el.innerHTML = `<button class="btn-sm btn-primary" onclick="openModal('dietModal');initDietModal()">➕ Create Plan</button>`;
+    }
+  }
+}
+
+// ===========================
+// RENDER PAGES
+// ===========================
+function renderPage(page) {
+  const isCoach = currentUser.role === 'coach';
+  if (page === 'dashboard') renderDashboard(isCoach);
+  else if (page === 'videos') renderVideos(isCoach);
+  else if (page === 'files') renderFiles(isCoach);
+  else if (page === 'diet') renderDiet(isCoach);
+  else if (page === 'notifications') renderNotifications();
+  else if (page === 'students' && isCoach) renderStudents();
+  else if (page === 'queries' && isCoach) renderQueries();
+  else if (page === 'myqueries') renderMyQueries();
+}
+
+function renderDashboard(isCoach) {
+  const sg = document.getElementById('statsGrid');
+  if (isCoach) {
+    const unreadQ = store.queries.filter(q=>!q.answered).length;
+    sg.innerHTML = `
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">${store.users.filter(u=>u.role==='student').length}</div><div class="stat-label">Total Students</div></div>
+      <div class="stat-card"><div class="stat-icon">🎬</div><div class="stat-value">${store.videos.length}</div><div class="stat-label">Videos Uploaded</div></div>
+      <div class="stat-card"><div class="stat-icon">📁</div><div class="stat-value">${store.files.length}</div><div class="stat-label">Files Shared</div></div>
+      <div class="stat-card"><div class="stat-icon">❓</div><div class="stat-value">${unreadQ}</div><div class="stat-label">Pending Queries</div></div>
+      <div class="stat-card"><div class="stat-icon">🥗</div><div class="stat-value">${store.diets.length}</div><div class="stat-label">Diet Plans</div></div>
+      <div class="stat-card"><div class="stat-icon">⬇</div><div class="stat-value">${store.notifications.filter(n=>n.type==='download').length}</div><div class="stat-label">Downloads</div></div>
+    `;
+  } else {
+    sg.innerHTML = `
+      <div class="stat-card"><div class="stat-icon">🎬</div><div class="stat-value">${store.videos.length}</div><div class="stat-label">Available Videos</div></div>
+      <div class="stat-card"><div class="stat-icon">📁</div><div class="stat-value">${store.files.length}</div><div class="stat-label">Files Available</div></div>
+      <div class="stat-card"><div class="stat-icon">🥗</div><div class="stat-value">${store.diets.length}</div><div class="stat-label">Diet Plans</div></div>
+      <div class="stat-card"><div class="stat-icon">📩</div><div class="stat-value">${store.queries.filter(q=>q.student===currentUser.name).length}</div><div class="stat-label">My Queries</div></div>
+    `;
+  }
+
+  const ra = document.getElementById('recentActivity');
+  const recent = [...store.notifications].reverse().slice(0,5);
+  ra.innerHTML = `<div class="notif-list">${recent.map(n=>`
+    <div class="notif-item ${n.type==='download'?'download-notif':''}">
+      <div class="notif-icon">${n.type==='download'?'⬇':'❓'}</div>
+      <div class="notif-content">
+        <div class="notif-msg">${n.msg}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function renderVideos(isCoach) {
+  document.getElementById('videoCount').textContent = store.videos.length + ' Videos';
+  const list = document.getElementById('videoList');
+  list.innerHTML = store.videos.map(v => `
+    <div class="content-item" onclick="${isCoach ? '' : `openVideo('${v.id}')`}" style="${isCoach?'cursor:default':''}">
+      <div class="content-thumb">🎬</div>
+      <div class="content-info">
+        <div class="content-title">${v.title}</div>
+        <div class="content-meta">
+          <span class="tag tag-video">Video</span>
+          <span>⏱ ${v.duration}</span>
+          <span>🏷 ${v.category}</span>
+          ${isCoach ? `<span>⬇ ${v.downloads.length} downloads</span>` : ''}
+          ${v.marks.length > 0 ? `<span class="highlight-yellow">🟡 ${v.marks.length} Query</span>` : ''}
+        </div>
+      </div>
+      <div class="content-actions" onclick="event.stopPropagation()">
+        ${!isCoach ? `<button class="icon-btn download" title="Download" onclick="downloadItem('${v.id}')">⬇</button>` : ''}
+        <button class="icon-btn" title="WhatsApp Share" onclick="shareWAItem('${v.id}')">💬</button>
+        ${isCoach ? `<button class="icon-btn" title="Delete" style="color:var(--red)" onclick="deleteItem('video','${v.id}')">🗑</button>` : ''}
+      </div>
+    </div>`).join('') || '<div class="text-gray" style="text-align:center;padding:40px">No videos yet</div>';
+}
+
+function renderFiles(isCoach) {
+  document.getElementById('fileCount').textContent = store.files.length + ' Files';
+  const list = document.getElementById('fileList');
+  list.innerHTML = store.files.map(f => `
+    <div class="content-item" onclick="${isCoach ? '' : `openData('${f.id}')`}" style="${isCoach?'cursor:default':''}">
+      <div class="content-thumb">📄</div>
+      <div class="content-info">
+        <div class="content-title">${f.title}</div>
+        <div class="content-meta">
+          <span class="tag tag-file">File</span>
+          <span>${f.size}</span>
+          ${isCoach ? `<span>⬇ ${f.downloads.length} downloads</span>` : ''}
+          ${f.marks.length > 0 ? `<span class="highlight-yellow">🟡 ${f.marks.length} Query</span>` : ''}
+        </div>
+      </div>
+      <div class="content-actions" onclick="event.stopPropagation()">
+        ${!isCoach ? `<button class="icon-btn download" title="Download" onclick="downloadItem('${f.id}')">⬇</button>` : ''}
+        <button class="icon-btn" title="WhatsApp Share" onclick="shareWAItem('${f.id}')">💬</button>
+        ${isCoach ? `<button class="icon-btn" style="color:var(--red)" onclick="deleteItem('file','${f.id}')">🗑</button>` : ''}
+      </div>
+    </div>`).join('') || '<div class="text-gray" style="text-align:center;padding:40px">No files yet</div>';
+}
+
+function renderDiet(isCoach) {
+  const el = document.getElementById('dietContent');
+  el.innerHTML = store.diets.map(d => `
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <span class="card-title">🥗 ${d.title}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          ${isCoach ? `<span class="badge badge-green">⬇ ${d.downloads.length} downloads</span>` : ''}
+          ${!isCoach ? `<button class="btn-sm btn-primary" onclick="downloadDiet('${d.id}')">⬇ Download</button>` : ''}
+          ${!isCoach ? `<button class="btn-sm btn-outline" onclick="shareWADiet('${d.id}')">💬</button>` : ''}
+          ${isCoach ? `<button class="btn-sm btn-outline" style="color:var(--red);border-color:rgba(231,76,60,0.3)!important" onclick="deleteDiet('${d.id}')">🗑</button>` : ''}
+        </div>
+      </div>
+      <div class="card-body">
+        ${d.days.map(day => `
+          <div class="diet-day">
+            <div class="diet-day-title">📅 ${day.day}</div>
+            ${day.meals.map(m => `
+              <div class="meal-item">
+                <span class="meal-time">⏰ ${m.time}</span>
+                <span>🍽 ${m.food}</span>
+              </div>`).join('')}
+          </div>`).join('')}
+      </div>
+    </div>`).join('') || '<div class="text-gray" style="text-align:center;padding:60px">No diet plans yet</div>';
+}
+
+function renderNotifications() {
+  const list = document.getElementById('notifList');
+  list.innerHTML = store.notifications.map(n => `
+    <div class="notif-item ${!n.read?'unread':''} ${n.type==='download'?'download-notif':''}">
+      <div class="notif-icon">${n.type==='download'?'⬇':'🟡'}</div>
+      <div class="notif-content">
+        <div class="notif-msg">${n.msg}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+      ${!n.read ? '<span class="badge badge-red">NEW</span>' : ''}
+    </div>`).join('');
+}
+
+function renderStudents() {
+  document.getElementById('studentCount').textContent = store.users.filter(u=>u.role==='student').length + ' Students';
+  document.getElementById('studentTable').innerHTML = store.users.filter(u=>u.role==='student').map(s => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td><span class="phone-tag">${s.phone}</span></td>
+      <td><span class="badge badge-green">⬇ ${s.downloads||0}</span></td>
+      <td><span class="badge badge-gold">❓ ${s.queries||0}</span></td>
+      <td class="text-gray">${s.joined||'—'}</td>
+      <td><span class="badge badge-green">Active</span></td>
+    </tr>`).join('');
+}
+
+function renderQueries() {
+  document.getElementById('queryCount').textContent = store.queries.filter(q=>!q.answered).length + ' Pending';
+  document.getElementById('queryList').innerHTML = store.queries.map(q => `
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-body" style="padding:18px 20px">
+        <div class="flex-between mb16">
+          <div>
+            <strong>${q.student}</strong>
+            <span class="phone-tag" style="margin-left:10px">${q.phone}</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            ${!q.answered ? '<span class="badge badge-red">Pending</span>' : '<span class="badge badge-green">Answered</span>'}
+            <span class="text-gray" style="font-size:12px">${q.time}</span>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--gray);margin-bottom:8px">📄 <strong style="color:var(--white)">${q.item}</strong></div>
+        ${q.type==='video' ? `
+          <div class="data-highlight">
+            <div class="dh-label">🎬 Video Section — বুঝেনি</div>
+            <div>⏱ ${secToMin(q.from)} → ${secToMin(q.to)}</div>
+          </div>` : `
+          <div class="data-highlight">
+            <div class="dh-label">📄 Highlighted Text</div>
+            <div>"${q.text}"</div>
+          </div>`}
+        <div style="margin-top:10px;background:rgba(241,196,15,0.08);border-radius:8px;padding:10px 14px;border:1px solid rgba(241,196,15,0.2)">
+          <span style="color:var(--yellow);font-size:12px;font-weight:700;letter-spacing:1px;">NOTE: </span>
+          <span style="font-size:14px">${q.note}</span>
+        </div>
+        ${!q.answered ? `<button class="btn-sm btn-primary" style="margin-top:12px" onclick="markAnswered('${q.id}')">✅ Mark Answered</button>` : ''}
+        <button class="btn-sm btn-outline" style="margin-top:12px;margin-left:8px" onclick="replyWA('${q.phone}','${q.student}')">💬 Reply on WhatsApp</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderMyQueries() {
+  const myQ = store.queries.filter(q => q.student === currentUser.name);
+  document.getElementById('myQueryList').innerHTML = myQ.length ? myQ.map(q=>`
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-body" style="padding:18px 20px">
+        <div class="flex-between">
+          <div style="font-size:14px;font-weight:600">📄 ${q.item}</div>
+          ${!q.answered ? '<span class="badge badge-red">Pending</span>' : '<span class="badge badge-green">Answered</span>'}
+        </div>
+        <div class="data-highlight" style="margin-top:10px">
+          <div class="dh-label">Your Query</div>
+          <div>${q.type==='video'?`⏱ ${secToMin(q.from)} → ${secToMin(q.to)}`:q.text||''}</div>
+          <div style="margin-top:4px;color:var(--gray);font-size:13px">${q.note}</div>
+        </div>
+        <div class="text-gray" style="margin-top:8px;font-size:12px">${q.time}</div>
+      </div>
+    </div>`).join('') : '<div class="text-gray" style="text-align:center;padding:60px">No queries sent yet.<br>Video বা File দেখার সময় অংশ mark করুন।</div>';
+}
+
+// ===========================
+// VIDEO MODAL
+// ===========================
+function openVideo(id) {
+  currentVideoId = id;
+  const v = store.videos.find(x=>x.id===id);
+  document.getElementById('videoModalTitle').textContent = '🎬 ' + v.title;
+  document.getElementById('fakeVideoThumb').textContent = '▶️';
+  document.getElementById('videoProgress').style.width = '30%';
+  document.getElementById('currentTime').textContent = '0:00';
+  document.getElementById('totalTime').textContent = v.duration;
+  document.getElementById('markFrom').value = '';
+  document.getElementById('markTo').value = '';
+  document.getElementById('markNote').value = '';
+
+  // Show existing marks
+  const em = document.getElementById('existingMarks');
+  em.innerHTML = v.marks.length ? `
+    <div style="font-family:'Barlow Condensed';font-size:16px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">
+      🟡 Previously Marked Sections
+    </div>
+    ${v.marks.map(m=>`
+      <div class="marked-section">
+        <div class="mark-dot"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600">${m.student} — ⏱ ${secToMin(m.from)} → ${secToMin(m.to)}</div>
+          <div style="font-size:13px;color:var(--gray);margin-top:2px">${m.note}</div>
+        </div>
+      </div>`).join('')}` : '';
+
+  openModal('videoModal');
+}
+
+function sendMarkToCoach() {
+  const from = parseInt(document.getElementById('markFrom').value);
+  const to = parseInt(document.getElementById('markTo').value);
+  const note = document.getElementById('markNote').value.trim();
+  if (!from || !to || !note) { showToast('সব field পূরণ করুন', 'error'); return; }
+  if (to <= from) { showToast('To সময় From এর বেশি হতে হবে', 'error'); return; }
+
+  const v = store.videos.find(x=>x.id===currentVideoId);
+  const mark = { student: currentUser.name, from, to, note, time: new Date().toLocaleString('en-GB') };
+  v.marks.push(mark);
+
+  // Add query
+  store.queries.unshift({ id:'q'+Date.now(), student:currentUser.name, phone:currentUser.phone, item:v.title, from, to, note, type:'video', time:mark.time, answered:false });
+
+  // Notify
+  store.notifications.unshift({ id:'n'+Date.now(), msg:`${currentUser.name} "${v.title}" এর ${secToMin(from)}→${secToMin(to)} অংশ বুঝেনি`, type:'query', read:false, time:mark.time });
+
+  // Highlight on progress bar
+  const totalSecs = 1800; // fake
+  document.getElementById('videoHighlight').style.display = 'block';
+  document.getElementById('videoHighlight').style.left = (from/totalSecs*100)+'%';
+  document.getElementById('videoHighlight').style.width = ((to-from)/totalSecs*100)+'%';
+
+  document.getElementById('markFrom').value='';
+  document.getElementById('markTo').value='';
+  document.getElementById('markNote').value='';
+
+  currentUser.queries = (currentUser.queries||0)+1;
+  showToast('✅ Coach এর কাছে পাঠানো হয়েছে!', 'success');
+  buildNav(false);
+}
+
+// ===========================
+// DATA MODAL
+// ===========================
+function openData(id) {
+  currentDataId = id;
+  const f = store.files.find(x=>x.id===id);
+  document.getElementById('dataModalTitle').textContent = '📄 ' + f.title;
+  document.getElementById('dataMarkText').value = '';
+  document.getElementById('dataMarkNote').value = '';
+
+  let marksHtml = '';
+  if (f.marks.length) {
+    marksHtml = `<div style="margin-bottom:14px">
+      ${f.marks.map(m=>`<div class="data-highlight">
+        <div class="dh-label">🟡 ${m.student} — Highlighted</div>
+        <div>"${m.text}"</div>
+        <div style="margin-top:4px;color:var(--gray);font-size:13px">${m.note}</div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  document.getElementById('dataModalContent').innerHTML = marksHtml + `
+    <div style="background:var(--dark3);border-radius:10px;padding:14px;margin-bottom:10px;">
+      <div class="text-gray">📋 ${f.desc}</div>
+      <div style="margin-top:8px;font-size:12px;color:var(--gray)">Size: ${f.size}</div>
+    </div>`;
+  openModal('dataModal');
+}
+
+function sendDataMarkToCoach() {
+  const text = document.getElementById('dataMarkText').value.trim();
+  const note = document.getElementById('dataMarkNote').value.trim();
+  if (!text) { showToast('Highlight করার অংশ দিন', 'error'); return; }
+
+  const f = store.files.find(x=>x.id===currentDataId);
+  const mark = { student: currentUser.name, text, note, time: new Date().toLocaleString('en-GB') };
+  f.marks.push(mark);
+  store.queries.unshift({ id:'q'+Date.now(), student:currentUser.name, phone:currentUser.phone, item:f.title, text, note, type:'data', time:mark.time, answered:false });
+  store.notifications.unshift({ id:'n'+Date.now(), msg:`${currentUser.name} "${f.title}" এর একটি অংশ highlight করেছে`, type:'query', read:false, time:mark.time });
+
+  document.getElementById('dataMarkText').value='';
+  document.getElementById('dataMarkNote').value='';
+  currentUser.queries = (currentUser.queries||0)+1;
+  showToast('✅ Coach এর কাছে পাঠানো হয়েছে!', 'success');
+  buildNav(false);
+}
+
+// ===========================
+// UPLOAD (Coach)
+// ===========================
+function onUploadTypeChange() {
+  const t = document.getElementById('uploadType').value;
+  document.getElementById('videoTimeFields').style.display = t === 'video' ? 'grid' : 'none';
+  document.getElementById('shareWA').checked = false;
+  document.getElementById('waShareNote').style.display = 'none';
+}
+
+document.getElementById && document.getElementById('shareWA') && document.getElementById('shareWA').addEventListener('change', function() {
+  document.getElementById('waShareNote').style.display = this.checked ? 'block' : 'none';
+});
+
+function handleFileSelect(input) {
+  if (input.files[0]) {
+    document.getElementById('uploadFileName').textContent = '✅ ' + input.files[0].name;
+  }
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('uploadDropzone').classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) document.getElementById('uploadFileName').textContent = '✅ ' + file.name;
+}
+
+function doUpload() {
+  const type = document.getElementById('uploadType').value;
+  const title = document.getElementById('uploadTitle').value.trim();
+  const desc = document.getElementById('uploadDesc').value.trim();
+  if (!title) { showToast('Title দিন', 'error'); return; }
+
+  const time = new Date().toLocaleString('en-GB');
+
+  if (type === 'video') {
+    const dur = document.getElementById('uploadDuration').value || '0:00';
+    const cat = document.getElementById('uploadCategory').value || 'General';
+    store.videos.push({ id:'v'+Date.now(), title, duration:dur, category:cat, desc, type:'video', marks:[], downloads:[] });
+  } else if (type === 'file' || type === 'routine') {
+    store.files.push({ id:'f'+Date.now(), title, size:'~', type:'file', desc, marks:[], downloads:[] });
+  } else if (type === 'diet') {
+    store.diets.push({ id:'d'+Date.now(), title, days:[], downloads:[] });
+  }
+
+  store.notifications.push({ id:'n'+Date.now(), msg:`Coach Asad "${title}" upload করেছেন`, type:'upload', read:false, time });
+
+  const shareWA = document.getElementById('shareWA').checked;
+  closeModal('uploadModal');
+  document.getElementById('uploadTitle').value='';
+  document.getElementById('uploadDesc').value='';
+  document.getElementById('uploadFileName').textContent='';
+  document.getElementById('uploadDuration').value='';
+  document.getElementById('uploadCategory').value='';
+
+  showToast('✅ Upload সফল হয়েছে!', 'success');
+  if (shareWA) {
+    setTimeout(() => openLink(`https://wa.me/?text=📢 নতুন Content: *${title}*%0AGofit Coach Asad Platform এ দেখুন।`), 500);
+  }
+  renderPage(currentPage);
+  buildNav(true);
+}
+
+// ===========================
+// DIET MODAL
+// ===========================
+function initDietModal() {
+  dietDayCount = 0;
+  document.getElementById('dietName').value = '';
+  document.getElementById('dietDaysContainer').innerHTML = '';
+  addDietDay();
+}
+
+function addDietDay() {
+  dietDayCount++;
+  const d = dietDayCount;
+  const div = document.createElement('div');
+  div.className = 'diet-day'; div.id = 'dietDay'+d;
+  div.innerHTML = `
+    <div class="diet-day-title">📅 Day ${d}</div>
+    <div id="meals${d}"></div>
+    <button class="btn-sm btn-outline" style="margin-top:8px" onclick="addMeal(${d})">+ Add Meal</button>
+  `;
+  document.getElementById('dietDaysContainer').appendChild(div);
+  addMeal(d);
+}
+
+function addMeal(dayNum) {
+  const container = document.getElementById('meals'+dayNum);
+  const row = document.createElement('div');
+  row.className = 'grid-2'; row.style.gap='8px'; row.style.marginBottom='8px';
+  row.innerHTML = `
+    <input placeholder="Time (e.g. 8:00 AM)" style="background:var(--dark2);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;color:var(--white);font-family:Barlow,sans-serif;font-size:14px;outline:none;width:100%" class="meal-time-input">
+    <input placeholder="Food items" style="background:var(--dark2);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;color:var(--white);font-family:Barlow,sans-serif;font-size:14px;outline:none;width:100%" class="meal-food-input">
+  `;
+  container.appendChild(row);
+}
+
+function saveDietPlan() {
+  const name = document.getElementById('dietName').value.trim();
+  if (!name) { showToast('Plan name দিন', 'error'); return; }
+  const days = [];
+  for (let i=1; i<=dietDayCount; i++) {
+    const dayEl = document.getElementById('dietDay'+i);
+    if (!dayEl) continue;
+    const times = dayEl.querySelectorAll('.meal-time-input');
+    const foods = dayEl.querySelectorAll('.meal-food-input');
+    const meals = [];
+    times.forEach((t,idx) => { if(t.value||foods[idx].value) meals.push({time:t.value||'—', food:foods[idx].value||'—'}); });
+    days.push({ day:'Day '+i, meals });
+  }
+  store.diets.push({ id:'d'+Date.now(), title:name, days, downloads:[] });
+  store.notifications.push({ id:'n'+Date.now(), msg:`Coach Asad "${name}" diet plan তৈরি করেছেন`, type:'upload', read:false, time:new Date().toLocaleString('en-GB') });
+  closeModal('dietModal');
+  showToast('✅ Diet Plan সংরক্ষিত হয়েছে!', 'success');
+  renderPage('diet');
+  buildNav(true);
+}
+
+// ===========================
+// DOWNLOAD & SHARE
+// ===========================
+function downloadItem(id) {
+  const item = [...store.videos, ...store.files].find(x=>x.id===id);
+  if (!item) return;
+  if (!item.downloads.includes(currentUser.id)) {
+    item.downloads.push(currentUser.id);
+    currentUser.downloads = (currentUser.downloads||0)+1;
+    store.notifications.unshift({ id:'n'+Date.now(), msg:`${currentUser.name} "${item.title}" download করেছে`, type:'download', read:false, time:new Date().toLocaleString('en-GB') });
+    buildNav(currentUser.role==='coach');
+  }
+  showToast('⬇ Download শুরু হয়েছে...', 'success');
+  closeModal('videoModal');
+  closeModal('dataModal');
+}
+
+function downloadDiet(id) {
+  const d = store.diets.find(x=>x.id===id);
+  if (!d) return;
+  if (!d.downloads.includes(currentUser.id)) {
+    d.downloads.push(currentUser.id);
+    currentUser.downloads = (currentUser.downloads||0)+1;
+    store.notifications.unshift({ id:'n'+Date.now(), msg:`${currentUser.name} "${d.title}" diet plan download করেছে`, type:'download', read:false, time:new Date().toLocaleString('en-GB') });
+  }
+  showToast('⬇ Diet Plan download হচ্ছে...', 'success');
+}
+
+function shareWAItem(id) {
+  const item = [...store.videos, ...store.files].find(x=>x.id===id);
+  const txt = item ? `📌 *${item.title}*%0AGofit Coach Asad Platform থেকে শেয়ার করা হয়েছে।%0A%0ACoach Asad: +880 01737-375695` : '';
+  openLink(`https://wa.me/?text=${txt}`);
+}
+
+function shareWADiet(id) {
+  const d = store.diets.find(x=>x.id===id);
+  openLink(`https://wa.me/?text=🥗 *${d.title}*%0AGofit Coach Asad Diet Plan শেয়ার করা হয়েছে।%0ACoach: +880 01737-375695`);
+}
+
+// ===========================
+// UTILITIES
+// ===========================
+function deleteItem(type, id) {
+  if (!confirm('Delete করবেন?')) return;
+  if (type==='video') store.videos = store.videos.filter(x=>x.id!==id);
+  if (type==='file') store.files = store.files.filter(x=>x.id!==id);
+  renderPage(currentPage);
+  buildNav(true);
+  showToast('🗑 Delete হয়েছে', 'success');
+}
+
+function deleteDiet(id) {
+  if (!confirm('Delete করবেন?')) return;
+  store.diets = store.diets.filter(x=>x.id!==id);
+  renderPage('diet');
+  buildNav(true);
+  showToast('🗑 Diet Plan delete হয়েছে', 'success');
+}
+
+function markAnswered(id) {
+  const q = store.queries.find(x=>x.id===id);
+  if (q) q.answered = true;
+  renderPage('queries');
+  buildNav(true);
+  showToast('✅ Answered হিসেবে চিহ্নিত', 'success');
+}
+
+function replyWA(phone, name) {
+  const msg = `ওহে ${name}, আপনার query সম্পর্কে উত্তর দিতে চাই:`;
+  openLink(`https://wa.me/${phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`);
+}
+
+function markAllRead() {
+  store.notifications.forEach(n => n.read = true);
+  renderNotifications();
+  buildNav(currentUser.role==='coach');
+  showToast('✅ সব notification পড়া হিসেবে চিহ্নিত', 'success');
+}
+
+function seekVideo(e) {
+  const bar = document.getElementById('videoBar');
+  const pct = e.offsetX / bar.offsetWidth;
+  document.getElementById('videoProgress').style.width = (pct*100)+'%';
+  const totalSecs = 1800;
+  const secs = Math.floor(pct * totalSecs);
+  document.getElementById('currentTime').textContent = secToMin(secs);
+}
+
+function secToMin(s) {
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return m+':'+(sec<10?'0':'')+sec;
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openLink(url) { window.open(url, '_blank'); }
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+
+function showToast(msg, type='success') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = (type==='success'?'✅ ':'❌ ') + msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+});
+
+// Init upload type change listener after DOM ready
+window.addEventListener('load', function() {
+  const sw = document.getElementById('shareWA');
+  if (sw) sw.addEventListener('change', function() {
+    document.getElementById('waShareNote').style.display = this.checked ? 'block' : 'none';
+  });
+  onUploadTypeChange();
+});
+</script>
+</body>
+</html>
